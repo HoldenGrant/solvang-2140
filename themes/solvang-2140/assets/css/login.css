@@ -1,0 +1,125 @@
+/* WP admin login screen in Solvang 2140 colours. Loaded by inc/login.php.
+   Tokens mirror tools/tailwind/input.css (@theme). */
+
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("../fonts/plus-jakarta-sans-latin.woff2") format("woff2"); }
+
+body.login {
+  background: #EDEFEA;                 /* stone-bg */
+  color: #171C19;                      /* basalt */
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Logo: stacked lockup */
+.login h1 a {
+  background-image: url("../brand/logo-stacked.svg");
+  background-size: contain;
+  background-position: center;
+  width: 180px;
+  height: 154px;
+  margin-bottom: 28px;
+}
+.login h1 a:focus { box-shadow: 0 0 0 2px #1E3F32; border-radius: 6px; outline: none; }
+
+/* Form card: flat, hairline border, no WP drop shadow */
+.login form {
+  background: #fff;
+  border: 1px solid #D4DAD2;           /* mist */
+  border-radius: 14px;
+  box-shadow: none;
+  padding: 26px 24px 28px;
+}
+.login label { color: #171C19; font-size: 13px; font-weight: 500; }
+
+.login input[type="text"],
+.login input[type="password"],
+.login input[type="email"] {
+  background: #fff;
+  border: 1px solid #C7CFC6;           /* stone-line */
+  border-radius: 10px;
+  box-shadow: none;
+  color: #171C19;
+  font-size: 16px;
+  padding: 6px 12px;
+}
+.login input[type="text"]:focus,
+.login input[type="password"]:focus,
+.login input[type="email"]:focus,
+.login input[type="checkbox"]:focus {
+  border-color: #1E3F32;
+  box-shadow: 0 0 0 1px #1E3F32;
+  outline: 2px solid transparent;
+}
+.login input[type="checkbox"] { border-color: #C7CFC6; border-radius: 4px; }
+.login input[type="checkbox"]:checked::before { content: none; }
+.login input[type="checkbox"]:checked { background: #1E3F32; border-color: #1E3F32; }
+.login input[type="checkbox"]:checked::after {
+  content: ""; display: block; width: 4px; height: 8px; margin: 1px auto 0;
+  border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg);
+}
+
+/* Show-password eye */
+.login .button.wp-hide-pw { color: #49544D; }
+.login .button.wp-hide-pw:hover,
+.login .button.wp-hide-pw:focus { color: #1E3F32; border-color: transparent; box-shadow: 0 0 0 1px #1E3F32; }
+
+/* Primary button */
+.login .button-primary,
+.wp-core-ui .button-primary {
+  background: #1E3F32;                 /* spruce */
+  border: 0;
+  border-radius: 10px;
+  box-shadow: none;
+  color: #fff;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  min-height: 40px;
+  padding: 0 18px;
+  text-shadow: none;
+}
+.login .button-primary:hover,
+.wp-core-ui .button-primary:hover { background: #152E24; color: #fff; }   /* spruce-hover */
+.login .button-primary:focus,
+.wp-core-ui .button-primary:focus { background: #152E24; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1E3F32; }
+.login .button-primary:active { background: #152E24; transform: scale(0.985); }
+
+/* Secondary buttons (e.g. "Generate password" on reset) */
+.wp-core-ui .button-secondary,
+.login .button:not(.button-primary):not(.wp-hide-pw) {
+  border-color: #1E3F32;
+  border-radius: 10px;
+  color: #1E3F32;
+}
+
+/* Links under the form */
+.login #nav, .login #backtoblog { padding: 0 24px; }
+.login #nav a, .login #backtoblog a, .login .privacy-policy-link {
+  color: #49544D;                      /* lichen */
+  text-decoration: none;
+}
+.login #nav a:hover, .login #backtoblog a:hover, .login .privacy-policy-link:hover { color: #1E3F32; text-decoration: underline; text-underline-offset: 3px; }
+.login a:focus { box-shadow: 0 0 0 2px #1E3F32; border-radius: 3px; color: #1E3F32; }
+
+/* Notices and errors: tinted cards with a hairline border (no side stripe) */
+.login .message, .login .notice, .login .success {
+  background: #DCE6E0;                 /* spruce-soft */
+  border: 1px solid #C7CFC6;
+  border-left-width: 1px;
+  border-radius: 12px;
+  box-shadow: none;
+  color: #1E3F32;
+  padding: 12px 16px;
+}
+.login #login_error, .login .notice-error {
+  background: #FBEDE6;
+  border: 1px solid #E8C4B4;
+  border-left-width: 1px;
+  border-radius: 12px;
+  box-shadow: none;
+  color: #9A3412;                      /* rust */
+  padding: 12px 16px;
+}
+.login #login_error a { color: #1E3F32; }
+
+/* Language switcher (shown when more than one language is installed) */
+.language-switcher .button { border-color: #1E3F32; color: #1E3F32; border-radius: 10px; }
+.language-switcher select:focus { border-color: #1E3F32; box-shadow: 0 0 0 1px #1E3F32; }

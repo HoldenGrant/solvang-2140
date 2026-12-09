@@ -1,0 +1,33 @@
+{
+  "brand": "Solvang 2140",
+  "tagline": "A private architectural cabin at 2,140 m in the Dolomites",
+  "brief": "A single luxury cabin rented direct. The mark should feel quiet, alpine, warm and precise, like the architecture, and avoid the mountain-peak, pine and chalet clichés of alpine hospitality.",
+  "adjectives": ["quiet", "alpine", "precise", "warm"],
+  "criteria": "Success: ownable among alpine stays, carries the 2140 altitude, works at 16 px and in one colour, sits naturally with the site's mono/serif type.",
+  "industry": "services",
+  "mockups": ["signage", "business-card", "website", "favicon-tab", "tote", "social"],
+  "nav": ["The Refuge", "Spaces", "Availability"],
+  "brand_color": "#1E3F32",
+  "greyscale": false,
+  "designer": "Solvang 2140",
+  "round": 2,
+  "concepts": [
+    {
+      "name": "Benchmark",
+      "symbol": "kit/symbol.svg",
+      "lockup": "kit/horizontal.svg",
+      "symbol_on_tile": "kit/symbol-reversed.svg",
+      "lockup_on_dark": "kit/horizontal-reversed.svg",
+      "tile_color": "#1E3F32",
+      "idea": "The surveyor's mark cut into stone where altitude is measured: a level line over a broad arrow, which also reads as the peak.",
+      "rationale": [
+        "Turns the 2140 in the name into the symbol: it is the mark for a measured height",
+        "Peak without the cliché: built from a survey sign, not a drawn mountain",
+        "Ember level line on dark echoes the site's hearth-and-spruce palette",
+        "Heavier small-size cut keeps bar and arrow apart at 16 px"
+      ]
+    }
+  ],
+  "recommendation": "Benchmark: approved direction. Spruce on light, white with the ember level line on dark.",
+  "next_steps": ["Header and favicon live on the site", "Trademark search before print", "Signage and stationery from the stacked lockup"]
+}

@@ -1,0 +1,20 @@
+# Repo root = the site's wp-content. Track only Solvang 2140's own code and docs;
+# WordPress core, uploads, other themes/plugins and caches stay out.
+/*
+!/.gitignore
+!/README.md
+!/docs/
+!/themes/
+!/plugins/
+
+/themes/*
+!/themes/solvang-2140/
+/plugins/*
+!/plugins/solvang-booking/
+
+# Local noise
+.DS_Store
+__pycache__/
+*.pyc
+/themes/solvang-2140/.impeccable/hook.cache.json
+/docs/brand/logo/renders/tmp/

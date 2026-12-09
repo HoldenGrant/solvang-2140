@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-08T19:48:21.256Z",
+        "reason": "Claude: incumbent body face from the Solvang 2140 prototype the theme was ported from; audit was refinement-only, typeface change is a design decision left to the owner"
+      }
+    ]
+  }
+}

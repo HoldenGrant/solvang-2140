@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+/* Where Tailwind looks for class names (paths relative to this file). */
+@source "../../*.php";
+@source "../../template-parts";
+@source "../../inc";
+@source "../../assets/js/*.js";
+
+/* Self-hosted fonts (assets/fonts, latin subset, variable weights; SIL OFL). No request to Google:
+   visitor IPs stay on this site (GDPR) and there's no extra origin to connect to before text shows.
+   Paths are relative to the built assets/css/app.css. */
+@font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("../fonts/plus-jakarta-sans-latin.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("../fonts/cormorant-garamond-latin.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 300 700; font-display: swap; src: url("../fonts/cormorant-garamond-italic-latin.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap; src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2"); }
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-stone-bg: #EDEFEA;
+  --color-surface: #FFFFFF;
+  --color-basalt: #171C19;
+  --color-lichen: #49544D;
+  --color-spruce: #1E3F32;
+  --color-spruce-hover: #152E24;
+  --color-spruce-soft: #DCE6E0;
+  --color-amber-hearth: #B86B2E;
+  --color-mist: #D4DAD2;
+
+  /* Recurring colours that used to be written out as hex in the templates */
+  --color-ember: #E5A76C;
+  --color-stone-line: #C7CFC6;
+  --color-night: #0C110E;
+  --color-alpine: #B6E2A1;
+  --color-lichen-soft: #5B665F;
+  --color-snow: #F7F9F6;
+  --color-night-soft: #101512;
+  --color-snow-dim: #F4F6F2;
+  --color-rust: #9A3412;
+  --color-glacier: #8CC8E0;
+  --color-night-card: #171F1B;
+  --color-night-ink: #111714;
+  --color-night-hero: #0E1310;
+}
+
+@layer base {
+  /* No one-word last lines in running text (Chrome, Safari; ignored elsewhere). */
+  p, li, dd, figcaption, blockquote { text-wrap: pretty; }
+
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-basalt);
+    background-color: var(--color-stone-bg);
+    caret-color: var(--color-spruce);
+    scrollbar-color: #9DA8A0 #EDEFEA;
+    scrollbar-width: thin;
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    background-color: #1E3F32;
+    color: #FFFFFF;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #EDEFEA;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #B4BDB6;
+    border-radius: 999px;
+    border: 2px solid #EDEFEA;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #1E3F32;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  a, button {
+    text-underline-offset: 4px;
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-spruce);
+    outline-offset: 3px;
+  }
+
+  /* High-contrast focus rings on dark surfaces (>= 7:1 against #0C110E / #171C19) */
+  .dark-surface :focus-visible,
+  .dark-surface:focus-visible {
+    outline: 2px solid #F2BE86;
+    outline-offset: 3px;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Tactile architectural hover utilities */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  height: 1.5px;
+  width: 100%;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.34s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after,
+.nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.btn-tactile {
+  transition:
+    transform 0.24s cubic-bezier(0.19, 1, 0.22, 1),
+    background-color 0.22s ease,
+    box-shadow 0.24s ease,
+    border-color 0.22s ease;
+}
+
+/* Lift on hover only where a real pointer hovers. On touch screens a tap fires hover AND
+   active together (up, down, up again on release) and the hover then sticks: a visible
+   shake. Touch keeps just the press. */
+@media (hover: hover) and (pointer: fine) {
+  .btn-tactile:hover:not(:disabled) {
+    transform: translateY(-1.5px);
+  }
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Pointer glow driven purely by CSS variables (zero React re-renders) */
+.pointer-glow {
+  background: radial-gradient(
+    320px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(229, 167, 108, 0.18),
+    transparent 70%
+  );
+}
+
+.footer-glow-warm {
+  background: radial-gradient(
+    620px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(229, 155, 88, 0.24),
+    rgba(30, 63, 50, 0.14) 42%,
+    transparent 70%
+  );
+}
+
+.footer-glow-cool {
+  background: radial-gradient(
+    620px circle at var(--glow-x, 50%) var(--glow-y, 50%),
+    rgba(120, 188, 214, 0.2),
+    rgba(30, 63, 50, 0.12) 42%,
+    transparent 70%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .btn-tactile,
+  .nav-link::after,
+  .wordmark-char,
+  .ambient-pulse {
+    transition: none !important;
+    animation: none !important;
+  }
+  .btn-tactile:hover:not(:disabled),
+  .wordmark-char {
+    transform: none !important;
+  }
+}
+
+/* Preloader: fades itself out with pure CSS, so it can never get stuck if JS fails. */
+.slv-preloader {
+  animation: slv-preloader-out 0.47s ease-out 0.68s forwards;
+}
+@keyframes slv-preloader-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+/* Floor plan SVG: base vs. selected room (sections.js toggles [data-selected]). */
+.fp-room .fp-rect { fill: rgba(255, 255, 255, 0.03); stroke: rgba(255, 255, 255, 0.24); stroke-width: 1.2; }
+.fp-room .fp-accent-stroke { stroke: rgba(255, 255, 255, 0.28); }
+.fp-room .fp-accent-fill { fill: rgba(255, 255, 255, 0.35); }
+.fp-room .fp-label { fill: rgba(255, 255, 255, 0.78); font-weight: 500; }
+.fp-room .fp-area { fill: rgba(255, 255, 255, 0.5); }
+.fp-room[data-selected] .fp-rect { fill: rgba(182, 226, 161, 0.22); stroke: #B6E2A1; stroke-width: 2.2; }
+.fp-room[data-selected] .fp-accent-stroke { stroke: #E5A76C; }
+.fp-room[data-selected] .fp-accent-fill { fill: #E5A76C; }
+.fp-room[data-selected] .fp-label { fill: #FFFFFF; font-weight: 600; }
+.fp-room[data-selected] .fp-area { fill: #B6E2A1; }
+/* Keyboard focus: the room is a role="button" <g>, where an outline doesn't draw reliably,
+   so the room's own outline lights up instead (WCAG 2.4.7). */
+.fp-room:focus-visible .fp-rect { stroke: #F2BE86; stroke-width: 3; }
+.fp-room:focus-visible .fp-label { fill: #FFFFFF; }
+
+/* Phones draw the plan at ~0.6×: swap to the larger, wrapped labels and drop the thin
+   architectural notes that can't be read at that size (the orientation still shows below). */
+.fp-phone { display: none; }
+@media (max-width: 639px) {
+  .fp-desk { display: none; }
+  .fp-phone { display: inline; }
+}
+
+/* Hero scroll cue: a slow, even drift instead of Tailwind's bounce. */
+@keyframes slv-drift { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
+.slv-drift { animation: slv-drift 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .slv-drift { animation: none; } }
+
+/* Logged-in admins: keep the fixed navbar below the WordPress admin bar. */
+.admin-bar [data-nav] { top: 32px; }
+@media (max-width: 782px) { .admin-bar [data-nav] { top: 46px; } }
+
+/* Page content written in WP Admin → Pages (About, Booking Terms, Privacy Policy…). */
+.slv-prose {
+  /* ~72 characters a line. ch = width of "0", and Plus Jakarta's average letter is only ~0.7 of
+     that, so 68ch actually ran to ~97 characters. */
+  max-width: 50ch;
+  color: var(--color-lichen);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.slv-prose > * + * { margin-top: 1.1em; }
+.slv-prose p, .slv-prose li { text-wrap: pretty; } /* no one-word last lines (Chrome, Safari) */
+.slv-prose h2 {
+  margin-top: 2.2em;
+  color: var(--color-basalt);
+  font-size: 1.875rem;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.slv-prose h3 {
+  margin-top: 1.8em;
+  color: var(--color-basalt);
+  font-size: 1.375rem;
+  line-height: 1.25;
+  font-weight: 500;
+}
+.slv-prose h2 + *, .slv-prose h3 + * { margin-top: 0.6em; }
+.slv-prose strong { color: var(--color-basalt); font-weight: 600; }
+.slv-prose a {
+  color: var(--color-spruce);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.slv-prose a:hover { color: var(--color-spruce-hover); text-decoration-thickness: 2px; }
+.slv-prose ul, .slv-prose ol { padding-left: 1.25em; }
+.slv-prose ul { list-style: disc; }
+.slv-prose ol { list-style: decimal; }
+.slv-prose li + li { margin-top: 0.5em; }
+.slv-prose li::marker { color: var(--color-spruce); }
+.slv-prose .slv-lead { color: var(--color-basalt); font-size: 1.1875rem; line-height: 1.6; }
+.slv-prose .slv-updated {
+  margin-top: 3em;
+  padding-top: 1.25em;
+  border-top: 1px solid var(--color-mist);
+  font-size: 0.8125rem;
+}
+/* A required business detail not filled in yet (WP Admin → Cabin → Business & legal). */
+.slv-missing {
+  padding: 0.05em 0.35em;
+  border-radius: 4px;
+  background: #FDE7C8;
+  color: #7A3E0E;
+  font-size: 0.9em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slv-preloader { display: none; }
+}
+
+/* Logo mark: spruce on light surfaces; white with the ember level bar on dark ones. */
+.slv-logo { color: var(--color-spruce); }
+.dark-surface .slv-logo, .slv-logo.on-dark { color: #fff; }
+.dark-surface .slv-logo-bar, .slv-logo.on-dark .slv-logo-bar { fill: var(--color-ember); }
+/* Footer lockup: the mark rests dimmed like the letters and lights up while the wordmark is hovered. */
+[data-wordmark] .slv-logo { opacity: .45; transition: opacity .3s ease-out; }
+[data-wordmark]:hover .slv-logo { opacity: 1; }
+
+/* Preloader: the mark surveys itself in before the overlay fades at 0.68s.
+   Arrow rises from its base (0–0.34s), the level bar draws out from the centre
+   (0.22–0.5s; spruce, since ember is for dark grounds only), the name settles underneath (0.32–0.6s). */
+.slv-preloader .slv-logo path:not(.slv-logo-bar) {
+  clip-path: inset(100% 0 0 0);
+  animation: slv-pre-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) 0.02s forwards;
+}
+.slv-preloader .slv-logo-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scaleX(0);
+  animation: slv-pre-level 0.28s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
+}
+.slv-preloader-name {
+  opacity: 0;
+  transform: translateY(4px);
+  animation: slv-pre-name 0.28s ease-out 0.32s forwards;
+}
+@keyframes slv-pre-rise { to { clip-path: inset(0 0 0 0); } }
+@keyframes slv-pre-level { to { transform: scaleX(1); } }
+@keyframes slv-pre-name { to { opacity: 1; transform: none; } }

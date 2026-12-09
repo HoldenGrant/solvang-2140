@@ -1,0 +1,10 @@
+/*
+Theme Name: Solvang 2140
+Description: Direct-booking site for Solvang 2140, a private alpine cabin in the Dolomites. The front end is a React + Vite app in frontend/, built into dist/.
+Version: 0.1.0
+Requires at least: 6.5
+Requires PHP: 8.1
+Text Domain: solvang-2140
+*/
+
+/* Intentionally empty: all styles ship in the Vite bundle (dist/). */
